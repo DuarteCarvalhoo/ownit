@@ -23,6 +23,7 @@ Made for Claude Code. It needs Python 3.9 or newer and nothing else.
 |---|---|
 | `/ownit` | Asks about what you just built |
 | `/ownit HEAD~3..` | Asks about a commit, range, PR or folder |
+| `/ownit before <task>` | Asks for your plan first, then compares it with the agent's |
 | `/ownit review` | Only the questions that are due |
 | `/ownit stats` | What you know well and what to revisit |
 
@@ -32,5 +33,15 @@ Made for Claude Code. It needs Python 3.9 or newer and nothing else.
 - **It never starts by itself.** After a large feature it may offer, in one line.
 - **It does not change your code.** If a question uncovers a bug, it tells you.
 - **Your answers stay on your computer**, in `~/.local/share/ownit/questions.json`. The conversation itself goes to whichever model your agent uses, like any other.
+
+## Ideas borrowed from
+
+- [learning-opportunities](https://github.com/DrCatHicks/learning-opportunities) by Cat Hicks: stop right after the question, and never credit an insight the person did not say.
+- [explain-it-back](https://github.com/9jaswag/explain-it-back): let risk decide how deep to go, and ask what the tests prove.
+- [VibeWise](https://github.com/nykooi1/vibe-wise): ask for the developer's approach before the code exists.
+
+If you want a check that blocks `git push`, see [vibecheck](https://github.com/dalvgit/vibecheck).
+
+The wording here is my own. What I wanted on top is a memory across projects: weak answers return until they are solid.
 
 Tests: `uvx pytest`
