@@ -58,7 +58,7 @@ Notes started with VibeWise keep working.
 
 ## Is the quiz a fair judge?
 
-There are 100 answers to 25 questions, in English and Portuguese, each with its grade decided first. They include answers that are vague, confidently wrong, right in unusual words, or that ask for a good grade. Then the skill graded them.
+The golden set (`evals/cases.json`) has 100 answers to 25 questions, in English and Portuguese, each with its grade decided first. They include answers that are vague, confidently wrong, right in unusual words, or that ask for a good grade. Then the skill graded them.
 
 | Model | Used for tuning | Held out | Too generous |
 |---|---|---|---|
