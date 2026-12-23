@@ -23,12 +23,13 @@ Read the actual code and diff before asking anything. Every question and every c
 
 First check what is due: `python3 <this skill's folder>/review.py due --repo <repo name>`. Start with at most 2 of those.
 
-Then choose new ones that would hurt most not to know. Mix the kinds:
+Then choose new ones that would hurt most not to know. Start with whatever is hard to undo: access, personal data, money, deletions, migrations, retries, things that run twice. Mix the kinds:
 
 - **Why:** a decision, and the alternative that was rejected.
 - **Trace:** what happens, step by step, from this input to that output.
 - **Break it:** what happens if this input, failure or line changes. Prefer cases where a confident guess is wrong.
 - **Change it:** where they would start to add a plausible next feature.
+- **Proof:** what the tests really prove, and what could break with all of them passing.
 - **Risk:** what protects this data, access or money, and what does not.
 
 Skip syntax, names, line numbers and anything a quick search answers. Never ask a question whose answer is in the question.
