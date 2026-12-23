@@ -56,20 +56,37 @@ Notes started with VibeWise keep working.
 - [learning-opportunities](https://github.com/DrCatHicks/learning-opportunities) by Cat Hicks: stop right after the question, and never credit an insight the person did not say.
 - [explain-it-back](https://github.com/9jaswag/explain-it-back): let risk decide how deep to go, and ask what the tests prove.
 
+## Does learning mode do what it promises?
+
+VibeWise's author wrote down [conversation tests](https://github.com/nykooi1/vibe-wise/blob/main/docs/development.md#conversation-smoke-tests) to try by hand. The golden set in `evals/learn/cases.json` adapts them into 40 situations with 93 checks, such as "asks for the learner's own approach" or "names the concrete flaw". Claude answers each one, and a second call checks the answers.
+
+| Claude Opus 5.5 | Used for tuning | Held out | Total |
+|---|---|---|---|
+| Without the plugin | 28 of 56 | 23 of 37 | 51 of 93 |
+| VibeWise's rules plus the saved questions | 51 of 56 | 36 of 37 | 87 of 93 |
+| Current version | 53 of 56 | 35 of 37 | 88 of 93 |
+
+One point is noise, so the last two rows are a tie on numbers. The current version fixes one thing the first showed: it had added a cascading delete that nobody agreed on. Now it leaves such details out and asks.
+
+Limits: these are single replies without real files, checked by a model, and each row is one run. "Without the plugin" is not a fair fight, since nobody asked plain Claude to teach. It shows what the plugin changes.
+
+Run it with `python3 evals/learn/run.py`, or add `--plain` for the first row. It makes 48 calls with your own Claude account.
+
 ## Is the quiz a fair judge?
 
-The golden set (`evals/cases.json`) has 100 answers to 25 questions, in English and Portuguese, each with its grade decided first. They include answers that are vague, confidently wrong, right in unusual words, or that ask for a good grade. Then the skill graded them.
+The golden set (`evals/quiz/cases.json`) has 100 answers to 25 questions, in English and Portuguese, each with its grade decided first. They include answers that are vague, confidently wrong, right in unusual words, or that ask for a good grade. Then the skill graded them.
 
 | Model | Used for tuning | Held out | Too generous |
 |---|---|---|---|
 | Claude Opus 5.5, run 1 | 58 of 60 | 36 of 40 | 0 |
 | Claude Opus 5.5, run 2 | 58 of 60 | 38 of 40 | 0 |
+| Claude Opus 5.5, run 3, without my personal settings | 58 of 60 | 37 of 40 | 0 |
 | Claude Haiku 5.5, before the last wording change | 45 of 60 | 32 of 40 | 9 |
 
 When Opus misses, it is strict: it calls a short true answer a miss. Haiku is not good enough for this.
 
 Limits: the answers and their grades were written with Claude, and no other person has checked them. They are graded ten at a time instead of in a conversation. The first run scored 88 and showed that the rules never said what to do with vague answers such as "it's safer". A new rule calls them misses, and 8 of the expected grades changed to follow it.
 
-Run it with `python3 evals/run.py`. It makes 10 calls with your own Claude account.
+Run it with `python3 evals/quiz/run.py`. It makes 10 calls with your own Claude account.
 
 Tests: `uvx pytest`
