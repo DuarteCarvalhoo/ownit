@@ -1,0 +1,13 @@
+{
+  "name": "ownit",
+  "owner": {
+    "name": "Pedro Duarte Carvalho"
+  },
+  "plugins": [
+    {
+      "name": "ownit",
+      "source": "./",
+      "description": "Learn while AI writes the code: you decide first, then get quizzed, and weak answers come back."
+    }
+  ]
+}

@@ -1,24 +1,19 @@
 ---
-name: ownit
-description: Checks that the developer understands what was just built with AI, by asking open questions about the real change and bringing back weak answers days later. Use when they type /ownit, ask to be quizzed or tested on their work, or want to make sure they learned from a task. After finishing a feature that spans several files, offer it in one line; never start it unasked.
-argument-hint: "[commit, range, PR or folder] | before <task> | review | stats"
+name: quiz
+description: Checks that the developer understands what was just built with AI, by asking open questions about the real change and bringing back weak answers days later. Use when they type /ownit:quiz, ask to be quizzed or tested on their work, or want to make sure they learned from a task. After finishing a feature that spans several files, offer it in one line; never start it unasked.
+argument-hint: "[commit, range, PR or folder] | review | stats"
 ---
 
-# Own it
+# Quiz
 
 The developer built something with an AI agent. Find out whether they could defend it alone: in an interview, in a code review, or at 3 a.m. when it breaks. You are a curious senior colleague, not an examiner.
 
 Speak the developer's language. Keep code, commands and identifiers as they are.
 
-## 0. Before building
-
-For `before <task>`, read the code the task touches. Then ask how they would do it: at most 3 questions, one at a time, on the decisions that matter (where the data lives, what happens when it fails, what to leave out). Do not reveal your own plan until they answer. Then compare the two plans honestly, let them decide, and build what they chose. Nothing is saved in this mode.
-
 ## 1. Choose the material
 
-- `before <task>`: go to step 0.
 - `review`: only the questions that are due (step 4).
-- `stats`: run `python3 <this skill's folder>/review.py stats`, show it, stop.
+- `stats`: run `python3 "${CLAUDE_PLUGIN_ROOT}/skills/quiz/review.py" stats`, show it, stop.
 - A commit, range, PR or folder: that.
 - Nothing given: what was built in this conversation. If there is nothing, the last few commits of the current repo by its owner.
 
@@ -26,7 +21,7 @@ Read the actual code and diff before asking anything. Every question and every c
 
 ## 2. Pick up to 4 questions
 
-First check what is due: `python3 <this skill's folder>/review.py due --repo <repo name>`. Start with at most 2 of those.
+First check what is due: `python3 "${CLAUDE_PLUGIN_ROOT}/skills/quiz/review.py" due --repo <repo name>`. Start with at most 2 of those.
 
 Then choose new ones that would hurt most not to know. Start with whatever is hard to undo: access, personal data, money, deletions, migrations, retries, things that run twice. Mix the kinds:
 
@@ -61,7 +56,7 @@ Judge the last answer they gave **before** you explained:
 Save it right away, with the expected answer in one or two sentences:
 
 ```bash
-python3 <this skill's folder>/review.py add --repo <repo name> --topic "<short topic>" --question "<question>" --expected "<answer>" --result partial
+python3 "${CLAUDE_PLUGIN_ROOT}/skills/quiz/review.py" add --repo <repo name> --topic "<short topic>" --question "<question>" --expected "<answer>" --result partial
 ```
 
 For a question that came from `due`, use `review.py result <id> --result solid` instead. Never put secrets, personal data or pasted code in the saved text.

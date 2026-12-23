@@ -1,0 +1,15 @@
+{
+  "name": "ownit",
+  "version": "0.2.0",
+  "description": "Learn while AI writes the code: you decide first, then get quizzed, and weak answers come back.",
+  "author": {
+    "name": "Pedro Duarte Carvalho",
+    "url": "https://github.com/DuarteCarvalhoo"
+  },
+  "repository": "https://github.com/DuarteCarvalhoo/ownit",
+  "license": "MIT",
+  "keywords": [
+    "learning",
+    "spaced-repetition"
+  ]
+}

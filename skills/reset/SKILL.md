@@ -4,13 +4,11 @@ description: Back up this project's learning notes and restart onboarding after 
 disable-model-invocation: true
 ---
 
-# Reset VibeWise learning
+# Reset learning notes
 
 Run this in the main conversation, only when explicitly invoked. This command
 resets profile, progress, pending checkpoints, and the saved project map. Source
 code, dependencies, Git history, other projects, and plugin installation stay intact.
-
-If you are running in Codex rather than Claude Code, first read [codex.md](codex.md).
 
 1. Run the read-only preview for the user's current project directory. Replace
    `<absolute project directory>` with its actual absolute path, safely quoted;
@@ -20,8 +18,8 @@ If you are running in Codex rather than Claude Code, first read [codex.md](codex
    python3 "${CLAUDE_PLUGIN_ROOT}/skills/reset/reset.py" --cwd "<absolute project directory>"
    ```
 
-   The helper uses Learn's project-boundary and legacy-state lookup. If it reports
-   no notes, explain there's nothing to reset and suggest `/vibe-wise:learn`.
+   The helper uses Learn's project-boundary and state lookup. If it reports
+   no notes, explain there's nothing to reset and suggest `/ownit:learn`.
    On any error, stop and explain; don't improvise deletion commands.
 
 2. Show the returned absolute project and state paths, which notes will reset,

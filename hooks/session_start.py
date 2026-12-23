@@ -55,8 +55,8 @@ def state_directory(cwd):
         : len(cwd.relative_to(root).parts) + 1
     ]
     for directory in candidates:
-        # Prefer the new name at the nearest location; keep legacy notes in place.
-        for name in (".vibe-wise", ".sensible-vibes"):
+        # Prefer our own notes at the nearest location; notes started with VibeWise keep working.
+        for name in (".ownit", ".vibe-wise"):
             state = directory / name
             if state.exists() or state.is_symlink():
                 # Stop even if this candidate is invalid. Falling back to a parent
@@ -88,7 +88,7 @@ def restore(payload):
     # Bootstrap from source files instead of emitting partial notes or an incomplete
     # topic index. Output size is independent of the amount of learning history.
     context = (
-        "VibeWise is active for this project. Before responding or coding, use Read "
+        "Own it learning mode is active for this project. Before responding or coding, use Read "
         "to load the Learn guide and its referenced behavior instructions:\n"
         f"{PLUGIN_ROOT / 'skills/learn/SKILL.md'}\n\n"
         f"State directory: {state}\n"

@@ -5,7 +5,7 @@ from pathlib import Path
 
 import pytest
 
-sys.path.insert(0, str(Path(__file__).parent.parent / "skills/ownit"))
+sys.path.insert(0, str(Path(__file__).parent.parent / "skills/quiz"))
 import review  # noqa: E402
 
 START = date(2026, 1, 1)

@@ -17,7 +17,7 @@ REGISTRATION = CONFIG["hooks"]["SessionStart"][0]
 
 class SessionStartTests(unittest.TestCase):
     def setUp(self):
-        self.temp = tempfile.TemporaryDirectory(prefix="vibe-wise-test-")
+        self.temp = tempfile.TemporaryDirectory(prefix="ownit-test-")
         self.addCleanup(self.temp.cleanup)
         self.root = Path(self.temp.name).resolve()
         self.project = self.root / "project with spaces"
@@ -25,7 +25,7 @@ class SessionStartTests(unittest.TestCase):
         (self.project / ".git").mkdir()
 
     def state(self, project=None, mode="active"):
-        directory = (project or self.project) / ".vibe-wise"
+        directory = (project or self.project) / ".ownit"
         directory.mkdir()
         (directory / "profile.md").write_text(
             f"# Learner Profile\nLearning mode: {mode}\nOnboarding: complete\n"
@@ -78,7 +78,7 @@ class SessionStartTests(unittest.TestCase):
                 self.assertTrue(re.fullmatch(REGISTRATION["matcher"], source))
                 context = self.context(source=source)
                 self.assertIn(str(ROOT / "skills/learn/SKILL.md"), context)
-                self.assertIn(str(self.project / ".vibe-wise"), context)
+                self.assertIn(str(self.project / ".ownit"), context)
                 self.assertIn("Read profile.md and project-map.md", context)
                 self.assertIn("Search the entire progress.md", context)
                 self.assertNotIn("Checkpoint frequency: Light", context)
@@ -89,13 +89,13 @@ class SessionStartTests(unittest.TestCase):
         nested = self.project / "src" / "services"
         nested.mkdir(parents=True)
         (nested / "service.py").write_text("def run():\n    return 'ok'\n")
-        self.assertIn(str(self.project / ".vibe-wise"), self.context(cwd=nested))
+        self.assertIn(str(self.project / ".ownit"), self.context(cwd=nested))
 
     def test_no_git_project_restores(self):
         project = self.root / "fresh-no-git"
         project.mkdir()
         self.state(project)
-        self.assertIn(str(project / ".vibe-wise"), self.context(cwd=project))
+        self.assertIn(str(project / ".ownit"), self.context(cwd=project))
 
     def test_no_git_project_ignores_parent_folder_notes(self):
         # A session once started in a shared parent (like ~/Documents) must not
@@ -107,7 +107,7 @@ class SessionStartTests(unittest.TestCase):
         self.assertIsNone(self.run_hook(cwd=project))
         empty = parent / "other"
         empty.mkdir()
-        (empty / ".vibe-wise").mkdir()
+        (empty / ".ownit").mkdir()
         nested = empty / "plain"
         nested.mkdir()
         self.assertIsNone(self.run_hook(cwd=nested))
@@ -118,22 +118,22 @@ class SessionStartTests(unittest.TestCase):
         project.mkdir(parents=True)
         self.state(parent, mode="paused")
         self.state(project)
-        self.assertIn(str(project / ".vibe-wise"), self.context(cwd=project))
+        self.assertIn(str(project / ".ownit"), self.context(cwd=project))
 
     def test_legacy_notes_restore_without_migration(self):
         state = self.state()
-        legacy = state.with_name(".sensible-vibes")
+        legacy = state.with_name(".vibe-wise")
         state.rename(legacy)
         before = {p.name: p.read_bytes() for p in legacy.iterdir()}
         context = self.context(source="compact")
-        self.assertIn("VibeWise is active", context)
+        self.assertIn("Own it learning mode is active", context)
         self.assertIn(str(legacy), context)
         self.assertIn("Read profile.md and project-map.md", context)
         self.assertFalse(state.exists())
         self.assertEqual(before, {p.name: p.read_bytes() for p in legacy.iterdir()})
 
     def test_new_notes_take_precedence_over_legacy_at_same_location(self):
-        self.state().rename(self.project / ".sensible-vibes")
+        self.state().rename(self.project / ".vibe-wise")
         self.state(mode="paused")
         self.assertIsNone(self.run_hook())
 
@@ -141,19 +141,19 @@ class SessionStartTests(unittest.TestCase):
         self.state()
         child = self.project / "package"
         child.mkdir()
-        self.state(child, mode="paused").rename(child / ".sensible-vibes")
+        self.state(child, mode="paused").rename(child / ".vibe-wise")
         self.assertIsNone(self.run_hook(cwd=child))
 
     def test_legacy_notes_respect_worktree_boundary(self):
-        self.state().rename(self.project / ".sensible-vibes")
+        self.state().rename(self.project / ".vibe-wise")
         child = self.project / "worktree"
         child.mkdir()
         (child / ".git").write_text("gitdir: /another/repo/.git/worktrees/test")
         self.assertIsNone(self.run_hook(cwd=child))
 
     def test_symlinked_new_state_does_not_fall_back_to_legacy(self):
-        self.state().rename(self.project / ".sensible-vibes")
-        (self.project / ".vibe-wise").symlink_to(self.root / "missing", target_is_directory=True)
+        self.state().rename(self.project / ".vibe-wise")
+        (self.project / ".ownit").symlink_to(self.root / "missing", target_is_directory=True)
         self.assertIsNone(self.run_hook())
 
     def test_nested_repository_and_worktree_do_not_borrow_parent_profile(self):
@@ -252,7 +252,7 @@ class SessionStartTests(unittest.TestCase):
         state = self.state()
         alternate = self.root / "alternate"
         alternate.mkdir()
-        (alternate / ".vibe-wise").symlink_to(state, target_is_directory=True)
+        (alternate / ".ownit").symlink_to(state, target_is_directory=True)
         self.assertIsNone(self.run_hook(cwd=alternate))
 
     def test_hook_never_changes_state(self):
