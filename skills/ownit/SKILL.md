@@ -1,7 +1,7 @@
 ---
 name: ownit
 description: Checks that the developer understands what was just built with AI, by asking open questions about the real change and bringing back weak answers days later. Use when they type /ownit, ask to be quizzed or tested on their work, or want to make sure they learned from a task. After finishing a feature that spans several files, offer it in one line; never start it unasked.
-argument-hint: "[commit, range, PR or folder] | review | stats"
+argument-hint: "[commit, range, PR or folder] | before <task> | review | stats"
 ---
 
 # Own it
@@ -10,8 +10,13 @@ The developer built something with an AI agent. Find out whether they could defe
 
 Speak the developer's language. Keep code, commands and identifiers as they are.
 
+## 0. Before building
+
+For `before <task>`, read the code the task touches. Then ask how they would do it: at most 3 questions, one at a time, on the decisions that matter (where the data lives, what happens when it fails, what to leave out). Do not reveal your own plan until they answer. Then compare the two plans honestly, let them decide, and build what they chose. Nothing is saved in this mode.
+
 ## 1. Choose the material
 
+- `before <task>`: go to step 0.
 - `review`: only the questions that are due (step 4).
 - `stats`: run `python3 <this skill's folder>/review.py stats`, show it, stop.
 - A commit, range, PR or folder: that.
@@ -75,4 +80,4 @@ In a few lines, with no score out of ten:
 - the one thing most worth reading again, with its file and line;
 - when the next question comes back.
 
-Do not change any code during the session. If a question uncovers a real bug, note it and mention it here.
+Do not change any code during the questions. If a question uncovers a real bug, note it and mention it here.
