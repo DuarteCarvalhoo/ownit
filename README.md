@@ -58,7 +58,7 @@ Notes started with VibeWise keep working.
 
 ## Is the quiz a fair judge?
 
-I wrote 100 answers to 25 questions, in English and Portuguese, and decided the grade of each one first. They include answers that are vague, confidently wrong, right in unusual words, or that ask for a good grade. Then the skill graded them.
+There are 100 answers to 25 questions, in English and Portuguese, each with its grade decided first. They include answers that are vague, confidently wrong, right in unusual words, or that ask for a good grade. Then the skill graded them.
 
 | Model | Used for tuning | Held out | Too generous |
 |---|---|---|---|
@@ -68,7 +68,7 @@ I wrote 100 answers to 25 questions, in English and Portuguese, and decided the 
 
 When Opus misses, it is strict: it calls a short true answer a miss. Haiku is not good enough for this.
 
-Limits: I wrote the answers and the grades myself, and they are graded ten at a time instead of in a conversation. The first run scored 88 and showed that the rules never said what to do with vague answers such as "it's safer". I added a rule (they are misses) and changed 8 of my grades to follow it.
+Limits: the answers and their grades were written with Claude, and no other person has checked them. They are graded ten at a time instead of in a conversation. The first run scored 88 and showed that the rules never said what to do with vague answers such as "it's safer". A new rule calls them misses, and 8 of the expected grades changed to follow it.
 
 Run it with `python3 evals/run.py`. It makes 10 calls with your own Claude account.
 
