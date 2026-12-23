@@ -56,4 +56,20 @@ Notes started with VibeWise keep working.
 - [learning-opportunities](https://github.com/DrCatHicks/learning-opportunities) by Cat Hicks: stop right after the question, and never credit an insight the person did not say.
 - [explain-it-back](https://github.com/9jaswag/explain-it-back): let risk decide how deep to go, and ask what the tests prove.
 
+## Is the quiz a fair judge?
+
+I wrote 100 answers to 25 questions, in English and Portuguese, and decided the grade of each one first. They include answers that are vague, confidently wrong, right in unusual words, or that ask for a good grade. Then the skill graded them.
+
+| Model | Used for tuning | Held out | Too generous |
+|---|---|---|---|
+| Claude Opus 5.5, run 1 | 58 of 60 | 36 of 40 | 0 |
+| Claude Opus 5.5, run 2 | 58 of 60 | 38 of 40 | 0 |
+| Claude Haiku 5.5, before the last wording change | 45 of 60 | 32 of 40 | 9 |
+
+When Opus misses, it is strict: it calls a short true answer a miss. Haiku is not good enough for this.
+
+Limits: I wrote the answers and the grades myself, and they are graded ten at a time instead of in a conversation. The first run scored 88 and showed that the rules never said what to do with vague answers such as "it's safer". I added a rule (they are misses) and changed 8 of my grades to follow it.
+
+Run it with `python3 evals/run.py`. It makes 10 calls with your own Claude account.
+
 Tests: `uvx pytest`
