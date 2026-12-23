@@ -12,8 +12,10 @@ plain-text question. Open-ended answers belong in chat.
 Briefly explain: learning comes first. Ask for their approach, then give feedback,
 explain unfamiliar concepts, and ask follow-ups where needed. Their reasoning shapes
 the design; AI writes the agreed implementation. Suggestions aren't an automatic next step.
-Notes live in .ownit/. Recommend ignoring that directory in Git. Don't
-change .gitignore unless requested; announce the edit first.
+Notes live in .ownit/ and must not reach the project's repository, which may belong
+to a client. In a Git project, before writing the first note, make sure `.ownit/` is a
+line in the file printed by `git rev-parse --git-path info/exclude`: that list is local
+and never committed. Say so in one line. Don't touch .gitignore.
 
 ## Project
 
