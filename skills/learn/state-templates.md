@@ -1,10 +1,26 @@
 # Local state templates
 
-Create only these three files in the chosen project's `.ownit/`, or its existing
+Besides the shared profile, create only these three files in the chosen project's `.ownit/`, or its existing
 `.vibe-wise/` when resuming. Use the directory selected by SKILL.md.
 Replace bracketed values with actual evidence or “Not specified.” Keep the two
 status lines unformatted and near the top; the restoration hook reads them.
 Do not replace existing state with a fresh template.
+
+## ~/.local/share/ownit/profile.md
+
+Shared by every project. Update it when experience or preferences change. Never put
+project or client details here.
+
+```markdown
+# About me
+
+Overall programming: [Beginner / Intermediate / Advanced, or Not specified]
+Stack familiarity: [per-technology levels if given; otherwise Not specified]
+Goal: [answer]
+Checkpoint frequency: Normal
+Question style: Open-ended
+Implementation style: AI writes code
+```
 
 ## profile.md
 
@@ -20,18 +36,8 @@ Building: [project purpose]
 Codebase familiarity: [answer]
 Learning scope: [entire system / parts we touch / mixed]
 
-## Experience
-Overall programming: [Beginner / Intermediate / Advanced, or Not specified]
-Stack familiarity: [per-technology levels if given; otherwise Not specified]
-
-## Goals
-Primary: [answer]
-Capability goal: [optional answer]
-
-## Preferences
-Checkpoint frequency: Normal
-Question style: Open-ended
-Implementation style: AI writes code
+## Overrides
+[Only preferences that differ from the shared profile, or None.]
 
 ## Strong Concepts
 No demonstrated understanding recorded yet.

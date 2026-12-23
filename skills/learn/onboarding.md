@@ -33,6 +33,11 @@ folder. Wait for each answer before the next question.
 
 ## Learner
 
+These answers belong to the person, not the project. If
+`~/.local/share/ownit/profile.md` exists, use it, say so in one line, and skip this
+section. Otherwise ask and create it, readable only by the user. A project's
+`profile.md` may override a preference for that project only.
+
 Ask only what's unknown, one question at a time:
 
 - Programming experience: Beginner / Intermediate / Advanced.

@@ -36,7 +36,10 @@ create `.ownit/` at the Git root, or current directory without Git. Do not use
 state from a parent repository, another worktree, or the installed plugin folder.
 Do not follow symlinked state directories or files; explain the issue instead.
 
-If `profile.md` exists, read it and `project-map.md`. Search the entire `progress.md`
+The learner's experience, goal and preferences live once for all projects, in
+`~/.local/share/ownit/profile.md`. Read it if it exists.
+
+If the project's `profile.md` exists, read it and `project-map.md`. Search the entire `progress.md`
 for pending decisions, then read their complete sections and other topics relevant
 to the task. An initial excerpt is not evidence that nothing is pending.
 Resume without repeating completed onboarding or bypassing a pending Design or
