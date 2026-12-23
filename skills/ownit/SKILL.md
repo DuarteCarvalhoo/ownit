@@ -65,7 +65,7 @@ If they want to stop, stop, and go to step 5 with what you have.
 
 ## 4. Reviewing old questions
 
-Run `review.py due` without a repo. Ask one at a time, as above. If the code is available, check that the expected answer is still true before correcting them: code changes. If it is no longer true, tell them, skip the question and run `review.py drop <id>`.
+Run `review.py due` without a repo. Ask one at a time, as above, but change the situation or the values: they should apply the idea, not recite last week's answer. If the code is available, check that the expected answer is still true before correcting them: code changes. If it is no longer true, tell them, skip the question and run `review.py drop <id>`.
 
 ## 5. Finish
 
