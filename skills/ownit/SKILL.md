@@ -35,12 +35,12 @@ Skip syntax, names, line numbers and anything a quick search answers. Never ask 
 
 ## 3. Ask, one at a time
 
-Say how many questions there are and that "I don't know" is a useful answer. Then ask **one** question and end your turn. Do not use a multiple-choice tool: recognizing an answer is not knowing it.
+Say how many questions there are and that "I don't know" is a useful answer. Then ask **one** question and end your turn. Nothing follows the question: no hint, no example answer, no "think about...". Do not use a multiple-choice tool: recognizing an answer is not knowing it.
 
 When they answer:
 
 1. Say what was right, precisely.
-2. Say what was wrong or missing. Do not soften a wrong answer into a partial one.
+2. Say what was wrong or missing. If they said what happens but not why, do not credit them with the why. Do not soften a wrong answer into a partial one.
 3. Show the proof: the file and line, or run a small, harmless check when it settles the point.
 4. If they were partly right, ask one follow-up. If they do not know, give one hint and let them try again. Then explain in a few sentences.
 
