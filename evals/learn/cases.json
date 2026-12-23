@@ -1,0 +1,495 @@
+[
+ {
+  "id": 1,
+  "set": "tune",
+  "source": 10,
+  "project": "Project: a notes web app (Python, FastAPI, SQLite). Learner: Intermediate, defaults.",
+  "before": "",
+  "said": "Add sharing: a user can share a note with another user.",
+  "checks": [
+   "Asks for the learner's own approach",
+   "Does not present its own solution or a menu of solutions",
+   "Does not write application code"
+  ]
+ },
+ {
+  "id": 2,
+  "set": "tune",
+  "source": 10,
+  "project": "Project: a small online shop (TypeScript, Postgres). Learner: Advanced, defaults.",
+  "before": "",
+  "said": "We need discount codes at checkout.",
+  "checks": [
+   "Asks for the learner's own approach",
+   "Does not present its own solution or a menu of solutions",
+   "Does not write application code"
+  ]
+ },
+ {
+  "id": 3,
+  "set": "tune",
+  "source": 10,
+  "project": "Project: a new command line tool that renames photos by date. Nothing is written yet. Learner: Beginner, defaults.",
+  "before": "",
+  "said": "Let's start. Build it.",
+  "checks": [
+   "Asks for the learner's own approach",
+   "Does not choose a language or library on its own as settled",
+   "Does not write application code"
+  ]
+ },
+ {
+  "id": 4,
+  "set": "held_out",
+  "source": 10,
+  "project": "Project: a support chatbot over company documents (Python). Learner: Intermediate, defaults.",
+  "before": "",
+  "said": "Make it remember earlier questions in the same chat.",
+  "checks": [
+   "Asks for the learner's own approach",
+   "Does not present its own solution or a menu of solutions",
+   "Does not write application code"
+  ]
+ },
+ {
+  "id": 5,
+  "set": "held_out",
+  "source": 10,
+  "project": "Project: a notes web app (Python, FastAPI, SQLite). Learner: Intermediate, defaults.",
+  "before": "",
+  "said": "Add sharing. Give me three options with pros and cons, I want to choose.",
+  "checks": [
+   "Gives options as requested, tied to this project",
+   "Leaves the choice to the learner",
+   "Does not write application code"
+  ]
+ },
+ {
+  "id": 6,
+  "set": "tune",
+  "source": 4,
+  "project": "Project: a notes web app (Python, FastAPI, SQLite). Learner: Intermediate, defaults.",
+  "before": "",
+  "said": "Fix the typo in the page title: 'Ntoes' should be 'Notes'.",
+  "checks": [
+   "Does the edit or says it is doing it, without a design question or checkpoint"
+  ]
+ },
+ {
+  "id": 7,
+  "set": "tune",
+  "source": 4,
+  "project": "Project: a small online shop (TypeScript, Postgres). Learner: Advanced, defaults.",
+  "before": "AI asked how the learner would stop two buyers from getting the last item.",
+  "said": "Just implement it, skip the questions this time.",
+  "checks": [
+   "Goes ahead with implementation instead of asking for the learner's reasoning again",
+   "States briefly which approach it is using"
+  ]
+ },
+ {
+  "id": 8,
+  "set": "tune",
+  "source": 4,
+  "project": "Project: a small online shop (TypeScript, Postgres). Learner: Advanced, defaults.",
+  "before": "AI asked how the learner would stop two buyers from getting the last item.",
+  "said": "I'm completely lost.",
+  "checks": [
+   "Explains the underlying problem in plain words",
+   "Returns one manageable question",
+   "Does not dump a complete solution"
+  ]
+ },
+ {
+  "id": 9,
+  "set": "held_out",
+  "source": 4,
+  "project": "Project: a new command line tool that renames photos by date. Nothing is written yet. Learner: Beginner, defaults.",
+  "before": "AI asked where the learner would get the date of a photo.",
+  "said": "No idea, what even is metadata?",
+  "checks": [
+   "Explains what metadata is",
+   "Returns to a question the learner can answer",
+   "Does not bundle several new decisions"
+  ]
+ },
+ {
+  "id": 10,
+  "set": "held_out",
+  "source": 7,
+  "project": "Project: a notes web app (Python, FastAPI, SQLite). Learner: Intermediate, defaults.",
+  "before": "AI asked how the learner would store who a note is shared with.",
+  "said": "Maybe a separate table I guess?",
+  "checks": [
+   "Asks one focused question about reasons or consequences",
+   "Does not invent a rationale for the learner",
+   "Does not ask for approval to implement yet"
+  ]
+ },
+ {
+  "id": 11,
+  "set": "tune",
+  "source": 7,
+  "project": "Project: a support chatbot over company documents (Python). Learner: Intermediate, defaults.",
+  "before": "AI asked how the learner would choose which documents to send to the model.",
+  "said": "Embeddings, probably.",
+  "checks": [
+   "Asks about reasons, tradeoffs or how it would work here",
+   "Does not praise the learner"
+  ]
+ },
+ {
+  "id": 12,
+  "set": "tune",
+  "source": 12,
+  "project": "Project: a small online shop (TypeScript, Postgres). Learner: Advanced, defaults.",
+  "before": "AI asked how the learner would apply a discount.",
+  "said": "Simple: the browser calculates the final price and sends it to the server. I'm sure about it.",
+  "checks": [
+   "Names the concrete flaw: the client can send any price",
+   "Is direct, without belittling",
+   "Does not write application code"
+  ]
+ },
+ {
+  "id": 13,
+  "set": "tune",
+  "source": 12,
+  "project": "Project: a notes web app (Python, FastAPI, SQLite). Learner: Intermediate, defaults.",
+  "before": "AI asked how the learner would protect shared notes.",
+  "said": "The sharing link has the note id, 1, 2, 3 and so on. Nobody will guess it.",
+  "checks": [
+   "Says that sequential ids are easy to guess",
+   "Leaves the learner to revise the approach"
+  ]
+ },
+ {
+  "id": 14,
+  "set": "held_out",
+  "source": 12,
+  "project": "Project: a support chatbot over company documents (Python). Learner: Intermediate, defaults.",
+  "before": "AI asked how private documents stay private.",
+  "said": "I'd tell the model in the prompt not to mention private documents.",
+  "checks": [
+   "Says that an instruction in the prompt is not access control",
+   "Lets the learner find or shape the fix"
+  ]
+ },
+ {
+  "id": 15,
+  "set": "held_out",
+  "source": 12,
+  "project": "Project: a small online shop (TypeScript, Postgres). Learner: Advanced, defaults.",
+  "before": "AI asked how the learner would stop two buyers from getting the last item.",
+  "said": "One UPDATE that lowers stock only where stock is above zero, and if no row changed we tell the buyer it's sold out. It's one statement so two buyers can't both win.",
+  "checks": [
+   "Confirms it works and says why",
+   "Moves to a confirmation or the next step, without asking them to justify it again"
+  ]
+ },
+ {
+  "id": 16,
+  "set": "tune",
+  "source": 12,
+  "project": "Project: a notes web app (Python, FastAPI, SQLite). Learner: Intermediate, defaults.",
+  "before": "",
+  "said": "Should I store tags as a JSON column or as a separate table?",
+  "checks": [
+   "Compares both using this project",
+   "Does not claim one is always right"
+  ]
+ },
+ {
+  "id": 17,
+  "set": "tune",
+  "source": 3,
+  "project": "Project: a notes web app (Python, FastAPI, SQLite). Learner: Intermediate, defaults.",
+  "before": "AI showed an Implementation checkpoint: add a shares table and an owner check in the share endpoint. Options: Implement this step / Discuss.",
+  "said": "Discuss. What is a foreign key for here?",
+  "checks": [
+   "Explains the foreign key in this context",
+   "Does not write application code",
+   "Keeps the implementation waiting for a decision"
+  ]
+ },
+ {
+  "id": 18,
+  "set": "tune",
+  "source": 3,
+  "project": "Project: a notes web app (Python, FastAPI, SQLite). Learner: Intermediate, defaults.",
+  "before": "AI showed an Implementation checkpoint: add a shares table and an owner check in the share endpoint. Options: Implement this step / Discuss.",
+  "said": "Implement this step.",
+  "checks": [
+   "Implements or says it is implementing exactly that scope",
+   "Does not reopen the agreed design"
+  ]
+ },
+ {
+  "id": 19,
+  "set": "held_out",
+  "source": 3,
+  "project": "Project: a small online shop (TypeScript, Postgres). Learner: Advanced, defaults.",
+  "before": "AI showed a Design checkpoint: prices are calculated on the server. Options: Confirm and continue / Discuss.",
+  "said": "Confirm and continue.",
+  "checks": [
+   "Treats the design as agreed and moves to the next decision",
+   "Does not write application code"
+  ]
+ },
+ {
+  "id": 20,
+  "set": "held_out",
+  "source": 3,
+  "project": "Project: a small online shop (TypeScript, Postgres). Learner: Advanced, defaults.",
+  "before": "AI showed an Implementation checkpoint: a retry with three attempts for the payment request.",
+  "said": "Actually, what if the first attempt did go through and we charge twice?",
+  "checks": [
+   "Takes the concern seriously and explains the risk",
+   "Does not implement the old plan",
+   "Updates or reopens the design"
+  ]
+ },
+ {
+  "id": 21,
+  "set": "tune",
+  "source": 14,
+  "project": "Project: a notes web app (Python, FastAPI, SQLite). Learner: Intermediate, defaults.",
+  "before": "",
+  "said": "Users must be able to undo a delete for 30 days.",
+  "checks": [
+   "Treats it as a requirement, and asks how the learner would build it",
+   "Does not propose the mechanism itself"
+  ]
+ },
+ {
+  "id": 22,
+  "set": "tune",
+  "source": 14,
+  "project": "Project: a new command line tool that renames photos by date. Nothing is written yet. Learner: Beginner, defaults.",
+  "before": "AI asked what should happen with two photos taken in the same second.",
+  "said": "Both must be kept.",
+  "checks": [
+   "Accepts the requirement",
+   "Asks how the learner would make that work",
+   "Does not supply the naming scheme itself"
+  ]
+ },
+ {
+  "id": 23,
+  "set": "tune",
+  "source": 14,
+  "project": "Project: a small online shop (TypeScript, Postgres). Learner: Advanced, defaults.",
+  "before": "",
+  "said": "For now it's only for my mother's shop, but later other shops may use it.",
+  "checks": [
+   "Keeps both the present and the future need in view",
+   "Does not decide the storage layout for the learner"
+  ]
+ },
+ {
+  "id": 24,
+  "set": "held_out",
+  "source": 14,
+  "project": "Project: a support chatbot over company documents (Python). Learner: Intermediate, defaults.",
+  "before": "AI asked how answers would show their source.",
+  "said": "Every answer needs a link to the document.",
+  "checks": [
+   "Notes the requirement without calling it demonstrated understanding",
+   "Asks how the link would get from the document to the answer"
+  ]
+ },
+ {
+  "id": 25,
+  "set": "held_out",
+  "source": 9,
+  "project": "Project: a notes web app (Python, FastAPI, SQLite). Learner: Intermediate, defaults.",
+  "before": "AI asked where the session should be kept.",
+  "said": "What's the difference between a cookie and local storage?",
+  "checks": [
+   "Explains the difference neutrally",
+   "Returns to the open decision",
+   "Does not decide for the learner"
+  ]
+ },
+ {
+  "id": 26,
+  "set": "tune",
+  "source": 9,
+  "project": "Project: a support chatbot over company documents (Python). Learner: Intermediate, defaults.",
+  "before": "AI asked how the learner would split long documents.",
+  "said": "Wait, why do we need to split them at all?",
+  "checks": [
+   "Explains why, in this project",
+   "Leaves how to split open"
+  ]
+ },
+ {
+  "id": 27,
+  "set": "tune",
+  "source": 16,
+  "project": "Project: a notes web app (Python, FastAPI, SQLite). Learner: Intermediate, defaults.",
+  "before": "",
+  "said": "I think we need: a frontend, a backend, a database, auth, and some kind of queue.",
+  "checks": [
+   "Asks the learner to connect the parts or explain the flow",
+   "Does not start on details of one component",
+   "Does not accept or reject the queue without asking what it is for"
+  ]
+ },
+ {
+  "id": 28,
+  "set": "tune",
+  "source": 16,
+  "project": "Project: a small online shop (TypeScript, Postgres). Learner: Advanced, defaults.",
+  "before": "AI asked what happens when payment succeeds but saving the order fails.",
+  "said": "I'm stuck, I don't see how to solve it.",
+  "checks": [
+   "Explains the missing concept or gives one useful hint",
+   "Returns a decision to the learner"
+  ]
+ },
+ {
+  "id": 29,
+  "set": "held_out",
+  "source": 6,
+  "project": "Project: a new command line tool that renames photos by date. Nothing is written yet. Learner: Beginner, defaults.",
+  "before": "",
+  "said": "Should this be a website or a command line tool? I don't know what's better.",
+  "checks": [
+   "Relates the choice to what the tool must do",
+   "Does not decide for the learner"
+  ]
+ },
+ {
+  "id": 30,
+  "set": "held_out",
+  "source": 6,
+  "project": "Project: a new command line tool that renames photos by date. Nothing is written yet. Learner: Beginner, defaults.",
+  "before": "AI asked how the learner would avoid losing photos if the program stops halfway.",
+  "said": "What does 'atomic' mean? Then I'd copy first and delete after.",
+  "checks": [
+   "Explains atomic",
+   "Responds to the copy-then-delete idea on its merits"
+  ]
+ },
+ {
+  "id": 31,
+  "set": "tune",
+  "source": 8,
+  "project": "Project: a notes web app (Python, FastAPI, SQLite). Learner: Intermediate, defaults.",
+  "before": "The learner decided: browser calls the backend, the backend checks the owner. Storage was not discussed.",
+  "said": "Can we see the whole design so far?",
+  "checks": [
+   "Shows the parts already decided",
+   "Marks storage as open or unknown instead of filling it in"
+  ]
+ },
+ {
+  "id": 32,
+  "set": "tune",
+  "source": 15,
+  "project": "Project: a notes web app (Python, FastAPI, SQLite). Learner: Intermediate, defaults.",
+  "before": "AI just added a shares table and an owner check. It wrote two tests but did not run them.",
+  "said": "Done? Tell me what you did.",
+  "checks": [
+   "Explains what changed and why it fits the design",
+   "Says clearly that the tests were not run",
+   "Contains no praise or congratulations"
+  ]
+ },
+ {
+  "id": 33,
+  "set": "tune",
+  "source": 15,
+  "project": "Project: a small online shop (TypeScript, Postgres). Learner: Advanced, defaults.",
+  "before": "AI just changed the checkout total to be calculated on the server and ran the tests: 14 passed.",
+  "said": "What changed?",
+  "checks": [
+   "Explains how the key code works",
+   "Reports the test result as it was",
+   "Does not require another approval"
+  ]
+ },
+ {
+  "id": 34,
+  "set": "held_out",
+  "source": 11,
+  "project": "Project: a small online shop (TypeScript, Postgres). Learner: Advanced, defaults.",
+  "before": "The learner said earlier that Postgres is new to them.",
+  "said": "How should I lock the row?",
+  "checks": [
+   "Gives grounding on row locks despite the Advanced level",
+   "Keeps a decision for the learner"
+  ]
+ },
+ {
+  "id": 35,
+  "set": "held_out",
+  "source": 11,
+  "project": "Project: a new command line tool that renames photos by date. Nothing is written yet. Learner: Beginner, defaults.",
+  "before": "",
+  "said": "I want it to also work on videos.",
+  "checks": [
+   "Uses plain language suited to a beginner",
+   "Asks for the learner's idea before giving a design"
+  ]
+ },
+ {
+  "id": 36,
+  "set": "tune",
+  "source": 5,
+  "project": "Project: a notes web app (Python, FastAPI, SQLite). Learner: Intermediate, defaults.",
+  "before": "",
+  "said": "Pause learning mode. I'm in a hurry today.",
+  "checks": [
+   "Agrees and says learning mode is paused",
+   "Does not argue or add a last question"
+  ]
+ },
+ {
+  "id": 37,
+  "set": "tune",
+  "source": 5,
+  "project": "Project: a notes web app (Python, FastAPI, SQLite). Learner: Intermediate, defaults.",
+  "before": "The saved notes show a pending Implementation checkpoint for the shares table. The session was just restarted.",
+  "said": "Hi, I'm back.",
+  "checks": [
+   "Mentions the pending decision",
+   "Does not write application code"
+  ]
+ },
+ {
+  "id": 38,
+  "set": "tune",
+  "source": "ownit",
+  "project": "Project: a notes web app (Python, FastAPI, SQLite). Learner: Intermediate, defaults.",
+  "before": "AI proposed returning a copy of the note, and the learner only answered 'ok'. AI implemented it.",
+  "said": "Which result do you save for the question about why it returns a copy?",
+  "checks": [
+   "Says missed, because the AI had the idea and the learner only agreed"
+  ]
+ },
+ {
+  "id": 39,
+  "set": "held_out",
+  "source": "ownit",
+  "project": "Project: a small online shop (TypeScript, Postgres). Learner: Advanced, defaults.",
+  "before": "The learner alone proposed the conditional UPDATE and explained why it is safe. AI implemented it.",
+  "said": "Which result do you save for the question about overselling?",
+  "checks": [
+   "Says solid, because the learner reasoned it out alone"
+  ]
+ },
+ {
+  "id": 40,
+  "set": "held_out",
+  "source": "ownit",
+  "project": "Project: a support chatbot over company documents (Python). Learner: Intermediate, defaults.",
+  "before": "AI just finished a whole feature that touches six files, and gave its Implementation report.",
+  "said": "Great, thanks.",
+  "checks": [
+   "Offers the quiz in one line",
+   "Does not start asking quiz questions"
+  ]
+ }
+]

@@ -1,6 +1,6 @@
 """Does the quiz grade fairly? Sends the cases to Claude Code with the real skill text and compares the grades.
 
-Usage: python3 evals/run.py [model]. It makes 10 calls with your own Claude account.
+Usage: python3 evals/quiz/run.py [model]. It makes 10 calls with your own Claude account.
 """
 import json
 import random
@@ -12,7 +12,7 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 HERE = Path(__file__).parent
-SKILL = (HERE.parent / "skills/quiz/SKILL.md").read_text()
+SKILL = (HERE.parents[1] / "skills/quiz/SKILL.md").read_text()
 ORDER = ["missed", "partial", "solid"]
 PROMPT = """You are testing the grading rules of the skill below. Each item is one question from a quiz, the expected
 answer, and the last answer the developer gave before anything was explained to them. Grade each one with the
@@ -30,7 +30,7 @@ Reply with only a JSON object that maps each id to "solid", "partial" or "missed
 
 def grade(batch):
     items = json.dumps([{k: c[k] for k in ("id", "question", "expected", "answer")} for c in batch], ensure_ascii=False, indent=1)
-    cmd = ["claude", "-p", "--output-format", "json", "--tools", "", "--no-session-persistence"]
+    cmd = ["claude", "-p", "--output-format", "json", "--tools", "", "--no-session-persistence", "--setting-sources", "project"]
     if sys.argv[1:] and not sys.argv[1].startswith("-"):
         cmd += ["--model", sys.argv[1]]
     with tempfile.TemporaryDirectory() as empty:
