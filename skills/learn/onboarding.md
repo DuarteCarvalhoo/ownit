@@ -13,9 +13,9 @@ Briefly explain: learning comes first. Ask for their approach, then give feedbac
 explain unfamiliar concepts, and ask follow-ups where needed. Their reasoning shapes
 the design; AI writes the agreed implementation. Suggestions aren't an automatic next step.
 Notes live in .ownit/ and must not reach the project's repository, which may belong
-to a client. In a Git project, before writing the first note, make sure `.ownit/` is a
-line in the file printed by `git rev-parse --git-path info/exclude`: that list is local
-and never committed. Say so in one line. Don't touch .gitignore.
+to a client. Before the first note, write `.ownit/.gitignore` containing only `*`: Git
+then ignores the whole folder, including that file. Say so in one line. Don't touch the
+project's own .gitignore.
 
 ## Project
 

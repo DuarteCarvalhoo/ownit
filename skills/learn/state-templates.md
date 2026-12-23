@@ -1,6 +1,6 @@
 # Local state templates
 
-Besides the shared profile, create only these three files in the chosen project's `.ownit/`, or its existing
+Besides the shared profile, create only `.gitignore` (one line: `*`) and these three files in the chosen project's `.ownit/`, or its existing
 `.vibe-wise/` when resuming. Use the directory selected by SKILL.md.
 Replace bracketed values with actual evidence or “Not specified.” Keep the two
 status lines unformatted and near the top; the restoration hook reads them.
