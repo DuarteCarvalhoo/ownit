@@ -85,6 +85,10 @@ Wait for the answer; additions need discussion before confirmation.
 Combine evaluation and confirmation when the reasoning already suffices.
 Confirmation indicates readiness to proceed, not demonstrated understanding.
 
+Write only the agreed scope. If a detail nobody discussed decides who gets access, what is
+deleted or what is charged, leave it out and ask about it in the report; never slip it in
+as a default.
+
 After implementing, give a concise **Implementation report** explaining what changed,
 where, how the key code works, and why it fits the design. Include tests added or
 updated (if any), what they cover, and actual verification results. Let the scope
