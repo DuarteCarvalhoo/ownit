@@ -1,4 +1,5 @@
 import json
+import subprocess
 import sys
 from datetime import date, timedelta
 from pathlib import Path
@@ -55,3 +56,23 @@ def test_due_can_be_limited_to_one_repo_and_dropped(run):
 def test_the_file_is_private(run, tmp_path):
     ask(run, "solid")
     assert (tmp_path / "x/q.json").stat().st_mode & 0o077 == 0
+
+
+def test_the_project_name_is_the_same_in_subfolders_and_worktrees(tmp_path):
+    (tmp_path / "app/.git/worktrees/fix").mkdir(parents=True)
+    (tmp_path / "app/src").mkdir()
+    (tmp_path / "elsewhere").mkdir()
+    (tmp_path / "elsewhere/.git").write_text(f"gitdir: {tmp_path}/app/.git/worktrees/fix\n")
+    assert review.repo_name(tmp_path / "app/src") == review.repo_name(tmp_path / "elsewhere") == "app"
+
+
+def test_the_session_hook_mentions_due_questions_only_in_their_project(run, tmp_path):
+    ask(run, "missed", "app")  # dated in the past, so already due
+    hook = Path(__file__).parent.parent / "hooks/session_start.py"
+
+    def start(folder, source="startup"):
+        (tmp_path / folder / ".git").mkdir(parents=True, exist_ok=True)
+        event = {"hook_event_name": "SessionStart", "source": source, "cwd": str(tmp_path / folder)}
+        return subprocess.run([sys.executable, str(hook)], input=json.dumps(event), capture_output=True, text=True, check=True).stdout
+    assert "1 saved question" in json.loads(start("app"))["hookSpecificOutput"]["additionalContext"]
+    assert start("other") == "" and start("app", "compact") == ""

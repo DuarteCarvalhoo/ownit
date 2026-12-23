@@ -21,7 +21,7 @@ Read the actual code and diff before asking anything. Every question and every c
 
 ## 2. Pick up to 4 questions
 
-First check what is due: `python3 "${CLAUDE_PLUGIN_ROOT}/skills/quiz/review.py" due --repo <repo name>`. Start with at most 2 of those.
+First check what is due: `python3 "${CLAUDE_PLUGIN_ROOT}/skills/quiz/review.py" due --here`. Start with at most 2 of those.
 
 Then choose new ones that would hurt most not to know. Start with whatever is hard to undo: access, personal data, money, deletions, migrations, retries, things that run twice. Mix the kinds:
 
@@ -53,10 +53,10 @@ Judge the last answer they gave **before** you explained:
 - `partial`: the right idea, with a gap that matters.
 - `missed`: wrong, or did not know.
 
-Save it right away, with the expected answer in one or two sentences:
+Save it right away from inside the project (or add `--repo <name>`), with the expected answer in one or two sentences:
 
 ```bash
-python3 "${CLAUDE_PLUGIN_ROOT}/skills/quiz/review.py" add --repo <repo name> --topic "<short topic>" --question "<question>" --expected "<answer>" --result partial
+python3 "${CLAUDE_PLUGIN_ROOT}/skills/quiz/review.py" add --topic "<short topic>" --question "<question>" --expected "<answer>" --result partial
 ```
 
 For a question that came from `due`, use `review.py result <id> --result solid` instead. Never put secrets, personal data or pasted code in the saved text.

@@ -2,10 +2,11 @@
 
 Claude Code sends a JSON event on stdin. For a project with active learning notes,
 we print JSON instructions telling Claude which files to read. Otherwise we stay
-silent. This hook does not teach, write notes, or parse conversation transcripts.
+silent, unless saved questions about the project are due. This hook does not teach, write notes, or parse conversation transcripts.
 The events that trigger it (including compaction) are configured in hooks.json.
 """
 
+from datetime import date
 import json
 from pathlib import Path
 import re
@@ -14,6 +15,9 @@ import sys
 
 # Find the installed plugin from this script, not from the user's project folder.
 PLUGIN_ROOT = Path(__file__).resolve().parents[1]
+sys.dont_write_bytecode = True
+sys.path.insert(0, str(PLUGIN_ROOT / "skills/quiz"))
+import review  # noqa: E402
 
 
 def profile_is_active(path):
@@ -110,13 +114,32 @@ def restore(payload):
     }}
 
 
+def due_note(payload):
+    """One line when questions about this project are due, in any project we know."""
+    if not isinstance(payload, dict) or payload.get("source") not in ("startup", "clear"):
+        return None
+    cwd = payload.get("cwd")
+    if not isinstance(cwd, str) or not Path(cwd).is_absolute():
+        return None
+    repo, today = review.repo_name(cwd), date.today().isoformat()
+    count = sum(i["repo"] == repo and i["due"] <= today for i in review.load())
+    if not count:
+        return None
+    return (f"{count} saved question(s) about this project are due for review. At the end of your first "
+            "reply, mention it in one short line and suggest /ownit:quiz review. Do not start it unasked.")
+
+
 def main():
     try:
         # This 64 KiB limit bounds the incoming event, NOT the learner's notes.
         # Oversized/truncated JSON fails parsing and takes the quiet error path.
         payload = json.loads(sys.stdin.read(65536))
         output = restore(payload)
-    except (OSError, ValueError, TypeError, RecursionError):
+        note = due_note(payload)
+        if note:
+            before = output["hookSpecificOutput"]["additionalContext"] + "\n\n" if output else ""
+            output = {"hookSpecificOutput": {"hookEventName": "SessionStart", "additionalContext": before + note}}
+    except (OSError, ValueError, TypeError, KeyError, RecursionError):
         return  # Learning should never prevent a coding session from starting.
     if output:
         # stdout is the hook's JSON protocol; avoid progress logs or other text.

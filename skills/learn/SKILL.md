@@ -52,5 +52,7 @@ If no profile exists, read [onboarding.md](onboarding.md) and run onboarding.
 Use [state-templates.md](state-templates.md) when creating state. These files are
 local Markdown maintained with normal file tools; there is no service to call.
 
+`${CLAUDE_PLUGIN_ROOT}` in these guides is the folder two levels above this skill's.
+
 After setup, continue the user's build task. If none was provided, ask what they
 want to build or change. Invoking this skill again should not reset anything.

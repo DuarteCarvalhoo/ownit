@@ -92,6 +92,21 @@ of the work determine the length and format. Distinguish writing tests from runn
 them; say when checks weren't run. Offer deeper detail without another approval
 gate. A **System check** connects the pieces at milestones.
 
+## Make it last
+
+After an Implementation report, turn the one or two decisions most worth remembering
+into questions that will come back on another day, without asking them now:
+
+```sh
+python3 "${CLAUDE_PLUGIN_ROOT}/skills/quiz/review.py" add --topic "<short topic>" \
+  --question "<open question>" --expected "<answer in one or two sentences>" --result <result>
+```
+
+Use `solid` if the learner reasoned it out alone, `partial` if they needed help, and
+`missed` if you supplied the idea. Confirming your proposal is `missed`, not `solid`.
+Never save secrets, personal data or pasted code. Mention it in half a line. When a
+whole feature is done, offer `/ownit:quiz` once, in one line.
+
 ## Presentation and pace
 
 Keep context to 1–3 sentences unless more explanation is needed. Diagrams should

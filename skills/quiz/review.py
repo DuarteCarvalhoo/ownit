@@ -14,6 +14,20 @@ def path():
     return Path(os.environ.get("OWNIT_FILE", Path.home() / ".local/share/ownit/questions.json"))
 
 
+def repo_name(cwd):
+    """The project's folder name, the same from any subfolder or worktree."""
+    cwd = Path(cwd).resolve()
+    for folder in (cwd, *cwd.parents):
+        git = folder / ".git"
+        if git.is_file():  # a worktree points at <project>/.git/worktrees/<name>
+            target = Path(git.read_text().partition("gitdir:")[2].strip())
+            if target.parent.name == "worktrees":
+                return target.parents[2].name
+        if git.exists():
+            return folder.name
+    return cwd.name
+
+
 def load():
     return json.loads(path().read_text()) if path().exists() else []
 
@@ -38,7 +52,8 @@ def main(argv=None, today=None):
     p = argparse.ArgumentParser(description=__doc__)
     sub = p.add_subparsers(dest="do", required=True)
     add = sub.add_parser("add")
-    for name in ("repo", "topic", "question", "expected"):
+    add.add_argument("--repo", default=repo_name(Path.cwd()), help="default: the current project")
+    for name in ("topic", "question", "expected"):
         add.add_argument("--" + name, required=True)
     result = sub.add_parser("result")
     for c in (add, result):
@@ -46,7 +61,9 @@ def main(argv=None, today=None):
     drop = sub.add_parser("drop")
     for c in (result, drop):
         c.add_argument("id")
-    sub.add_parser("due").add_argument("--repo")
+    due = sub.add_parser("due")
+    due.add_argument("--repo")
+    due.add_argument("--here", dest="repo", action="store_const", const=repo_name(Path.cwd()), help="only the current project")
     sub.add_parser("stats")
     a = p.parse_args(argv)
     items = load()
